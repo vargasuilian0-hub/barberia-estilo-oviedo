@@ -1,0 +1,68 @@
+{
+  "negocio": {
+    "id": "barberia-estilo-oviedo",
+    "nombre": "Barbería Estilo Oviedo",
+    "slogan": "Cortes de autor · Reservá en 1 minuto",
+    "direccion": "Av. Mariscal Estigarribia c/ Gral. Caballero",
+    "ciudad": "Coronel Oviedo",
+    "whatsapp_dueno": "595981000000",
+    "color_primario": "#d4a84b"
+  },
+  "horarios": {
+    "texto": "Lun a Vie 08:00–20:00 · Sáb 08:00–14:00",
+    "dias_laborales": [1, 2, 3, 4, 5, 6],
+    "apertura": "08:00",
+    "cierre": "20:00",
+    "horarios_especiales": {
+      "6": { "apertura": "08:00", "cierre": "14:00" }
+    },
+    "intervalo_min": 30,
+    "dias_a_mostrar": 12,
+    "anticipacion_min": 15,
+    "dias_cerrados": ["2026-12-08", "2026-12-25", "2027-01-01"]
+  },
+  "servicios": [
+    {
+      "id": "corte-clasico",
+      "icono": "✂️",
+      "nombre": "Corte Clásico / Degradado",
+      "descripcion": "Tijera o máquina, terminación a navaja",
+      "precio": 35000,
+      "duracion": 30
+    },
+    {
+      "id": "corte-barba",
+      "icono": "💈",
+      "nombre": "Corte + Barba Completa",
+      "descripcion": "Corte a elección + barba perfilada",
+      "precio": 50000,
+      "duracion": 45
+    },
+    {
+      "id": "perfilado-barba",
+      "icono": "🧔",
+      "nombre": "Perfilado de Barba con Toalla Caliente",
+      "descripcion": "Navaja, toalla caliente y aceite",
+      "precio": 20000,
+      "duracion": 20
+    },
+    {
+      "id": "tintura-platinado",
+      "icono": "🎨",
+      "nombre": "Tintura / Platinado",
+      "descripcion": "Incluye decoloración y matizado",
+      "precio": 120000,
+      "duracion": 90
+    }
+  ],
+  "barberos": [
+    { "id": "carlos", "nombre": "Carlos", "especialidad": "Degradados" },
+    { "id": "derlis", "nombre": "Derlis", "especialidad": "Barba y navaja" },
+    { "id": "matias", "nombre": "Matías", "especialidad": "Color y platinado" }
+  ],
+  "admin": {
+    "pin": "1234"
+  },
+  "bloqueos": [],
+  "ocupados": []
+}

@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Barbería Estilo Oviedo · Reservá tu turno</title>
+  <meta name="description" content="Reservá tu turno en Barbería Estilo Oviedo (Coronel Oviedo) en 1 minuto. Precios en Guaraníes.">
+  <meta property="og:title" content="Barbería Estilo Oviedo · Reservá tu turno">
+  <meta property="og:description" content="Elegí servicio, barbero y horario. Confirmación directa por WhatsApp.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#0e0e10">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💈</text></svg>">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-error" id="appError" hidden>
+    <h2>No se pudo cargar <code>config_cliente.json</code></h2>
+    <p>Abrí la app desde GitHub Pages o con un servidor local:<br><code>python -m http.server</code> y entrá a <code>http://localhost:8000</code></p>
+  </div>
+
+  <header class="top">
+    <div class="top-inner">
+      <div class="brand">
+        <div class="logo" id="logo" aria-hidden="true">✂</div>
+        <div class="brand-txt">
+          <h1 id="nombre">&nbsp;</h1>
+          <p id="slogan"></p>
+        </div>
+      </div>
+      <button class="btn-ghost" id="btnSalon" type="button">🔒 Acceso Salón</button>
+    </div>
+    <div class="info">
+      <a id="direccion" target="_blank" rel="noopener"></a>
+      <span id="horario"></span>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <ol class="stepper" id="stepper" aria-label="Pasos de la reserva">
+      <li data-s="1">Servicio</li>
+      <li data-s="2">Turno</li>
+      <li data-s="3">Datos</li>
+      <li data-s="4">Listo</li>
+    </ol>
+
+    <section class="paso" id="paso1">
+      <h2>¿Qué te hacés hoy?</h2>
+      <div class="servicios" id="listaServicios"></div>
+    </section>
+
+    <section class="paso" id="paso2" hidden>
+      <h2>Barbero, día y hora</h2>
+      <h3 class="sub">Barbero</h3>
+      <div class="chips" id="listaBarberos"></div>
+      <h3 class="sub">Día</h3>
+      <div class="dias" id="listaDias"></div>
+      <h3 class="sub">Horario <span class="fecha-sel" id="fechaTxt"></span></h3>
+      <div class="slots" id="listaSlots"></div>
+    </section>
+
+    <section class="paso" id="paso3" hidden>
+      <h2>Tus datos</h2>
+      <form id="formDatos" novalidate>
+        <label>Nombre y apellido
+          <input id="cNombre" autocomplete="name" maxlength="60" placeholder="Ej: Juan Benítez">
+        </label>
+        <label>Tu número de WhatsApp
+          <input id="cTel" type="tel" inputmode="numeric" autocomplete="tel" maxlength="16" placeholder="09xx xxx xxx">
+        </label>
+        <p class="err" id="errDatos" role="alert"></p>
+      </form>
+      <div class="resumen" id="resumen3"></div>
+    </section>
+
+    <section class="paso" id="paso4" hidden>
+      <div class="exito">
+        <div class="check">✓</div>
+        <h2>¡Turno reservado!</h2>
+        <p class="mut">Último paso: enviá el comprobante al salón por WhatsApp.</p>
+      </div>
+      <div class="resumen" id="resumen4"></div>
+      <a class="btn-wa" id="btnWA" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.7.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3M12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.7 15.6 2.2 13.8 2.2 12 2.2 6.6 6.6 2.2 12 2.2c2.6 0 5.1 1 6.9 2.9 1.8 1.8 2.9 4.3 2.9 6.9 0 5.4-4.4 9.8-9.8 9.8M20.5 3.5C18.2 1.2 15.2 0 12 0 5.4 0 0 5.4 0 12c0 2.1.6 4.2 1.6 6L0 24l6.2-1.6c1.8 1 3.8 1.5 5.8 1.5 6.6 0 12-5.4 12-12 0-3.2-1.2-6.2-3.5-8.4"/></svg>
+        Enviar comprobante por WhatsApp
+      </a>
+      <button class="btn-sec w100" id="btnOtra" type="button">Hacer otra reserva</button>
+    </section>
+  </main>
+
+  <footer class="barra" id="barra">
+    <div class="barra-in">
+      <button class="btn-back" id="btnAtras" type="button" aria-label="Volver">‹</button>
+      <div class="resu" id="barraResu"></div>
+      <button class="btn-pri" id="btnSeguir" type="button">Continuar</button>
+    </div>
+  </footer>
+
+  <!-- PANEL DEL DUEÑO -->
+  <div class="modal" id="salon" hidden role="dialog" aria-modal="true" aria-labelledby="salonTit">
+    <div class="modal-top">
+      <div class="mt-in">
+        <strong id="salonTit">🔒 Acceso Salón</strong>
+        <button class="btn-ghost" id="salonCerrar" type="button">Cerrar ✕</button>
+      </div>
+    </div>
+    <div class="modal-body">
+      <form id="pinForm" class="pin">
+        <div class="pin-ic">🔑</div>
+        <h2>Ingresá tu PIN</h2>
+        <p class="mut">Solo para el dueño del salón.</p>
+        <input id="pinIn" type="password" inputmode="numeric" maxlength="8" autocomplete="off" placeholder="••••" aria-label="PIN">
+        <p class="err" id="pinErr" role="alert"></p>
+        <button class="btn-pri w100" type="submit">Entrar</button>
+      </form>
+
+      <div id="panel" hidden>
+        <nav class="tabs" role="tablist">
+          <button type="button" data-tab="turnos" class="on">📅 Turnos</button>
+          <button type="button" data-tab="bloqueos">⛔ Bloqueos</button>
+          <button type="button" data-tab="precios">💵 Precios</button>
+        </nav>
+
+        <section data-pane="turnos">
+          <div class="adm-fecha">
+            <button class="btn-back" id="admPrev" type="button" aria-label="Día anterior">‹</button>
+            <input type="date" id="admFecha" aria-label="Fecha">
+            <button class="btn-back" id="admNext" type="button" aria-label="Día siguiente">›</button>
+            <button class="btn-ghost" id="admHoy" type="button">Hoy</button>
+          </div>
+          <p class="fecha-txt" id="admFechaTxt"></p>
+          <div class="stats" id="admStats"></div>
+          <div id="admLista"></div>
+        </section>
+
+        <section data-pane="bloqueos" hidden>
+          <div class="bq-ctrl">
+            <label>Barbero<select id="bqBarbero"></select></label>
+            <label>Fecha<input type="date" id="bqFecha"></label>
+          </div>
+          <button class="btn-sec w100" id="bqDia" type="button">Bloquear día completo</button>
+          <p class="mut small">Tocá un horario para bloquearlo o liberarlo. Los clientes no podrán reservarlo.</p>
+          <div class="slots" id="bqSlots"></div>
+        </section>
+
+        <section data-pane="precios" hidden>
+          <div id="prLista"></div>
+          <p class="err" id="prErr" role="alert"></p>
+          <div class="pr-acc">
+            <button class="btn-pri" id="prGuardar" type="button">Guardar precios</button>
+            <button class="btn-sec" id="prReset" type="button">Restaurar originales</button>
+          </div>
+        </section>
+
+        <div class="nota">
+          <strong>📤 Publicar cambios para todos los clientes</strong>
+          <p>Precios, bloqueos y horarios ocupados se guardan en este celular. Para que los vean tus clientes, exportá el archivo y reemplazá <code>config_cliente.json</code> en GitHub.</p>
+          <button class="btn-sec w100" id="btnExportar" type="button">Exportar config_cliente.json</button>
+        </div>
+        <button class="link salir" id="salonSalir" type="button">Cerrar sesión</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
